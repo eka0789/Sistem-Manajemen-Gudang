@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Warehouse Management &mdash; Laravel 12 Engineering Case Study</title>
+    <meta name="description" content="Production-style Warehouse and Inventory Management System built with Laravel 12, featuring stock ledger workflows, purchase orders, reports, audit logs, and RBAC.">
+
+    <link rel="canonical" href="https://farhanrahmananik.github.io/warehouse-management-laravel/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WarehousePro">
+    <meta property="og:title" content="Warehouse Management &mdash; Laravel 12 Inventory System">
+    <meta property="og:description" content="Production-style Warehouse and Inventory Management System built with Laravel 12, featuring stock ledger workflows, purchase orders, reports, audit logs, and RBAC.">
+    <meta property="og:url" content="https://farhanrahmananik.github.io/warehouse-management-laravel/">
+    <meta property="og:image" content="https://farhanrahmananik.github.io/warehouse-management-laravel/assets/img/og-preview.png?v=20260809">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="WarehousePro social preview banner for the Warehouse Management Laravel portfolio project">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Warehouse Management &mdash; Laravel 12 Inventory System">
+    <meta name="twitter:description" content="Production-style Warehouse and Inventory Management System built with Laravel 12, featuring stock ledger workflows, purchase orders, reports, audit logs, and RBAC.">
+    <meta name="twitter:image" content="https://farhanrahmananik.github.io/warehouse-management-laravel/assets/img/og-preview.png?v=20260809">
+    <meta name="theme-color" content="#101814">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1324'/%3E%3Cpath d='M12 4l6.5 3.75v8.5L12 20l-6.5-3.75v-8.5z' fill='none' stroke='%23ffb25f' stroke-width='1.6'/%3E%3Cpath d='M5.5 7.75L12 11.5l6.5-3.75M12 11.5V20' fill='none' stroke='%23ffb25f' stroke-width='1.6'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/css/github-pages.css">
+    <script src="assets/js/github-pages.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header" id="top">
+    <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Warehouse Management project — back to top">
+            <span class="brand-mark" aria-hidden="true">WM</span>
+            <span class="brand-copy">
+                <strong>Warehouse Management</strong>
+                <span>Laravel 12 case study</span>
+            </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+            <span class="menu-label">Menu</span>
+            <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+            <a href="#overview">Overview</a>
+            <a href="#workflows">Workflows</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#quality">Quality</a>
+            <a class="nav-repo" href="https://github.com/farhanrahmananik/warehouse-management-laravel" target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">&nearr;</span>
+                <span class="sr-only">(opens in a new tab)</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main id="main-content">
+    <section class="hero section-dark" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow"><span>Portfolio build</span> Laravel 12 &middot; Inventory operations</p>
+                <h1 id="hero-title">Warehouse logic,<br><em>made traceable.</em></h1>
+                <p class="hero-lede">
+                    A production-style warehouse and inventory system designed around controlled stock
+                    mutations, explicit purchase-order states, permission boundaries, and an auditable ledger.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-accent" href="https://github.com/farhanrahmananik/warehouse-management-laravel" target="_blank" rel="noopener noreferrer">
+                        Review the source <span aria-hidden="true">&nearr;</span>
+                        <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                    <a class="button button-quiet" href="#architecture">Explore the architecture</a>
+                </div>
+                <dl class="project-facts" aria-label="Project facts">
+                    <div>
+                        <dt>249</dt>
+                        <dd>tests passing</dd>
+                    </div>
+                    <div>
+                        <dt>1,455</dt>
+                        <dd>assertions</dd>
+                    </div>
+                    <div>
+                        <dt>14</dt>
+                        <dd>core modules</dd>
+                    </div>
+                    <div>
+                        <dt>PHP 8.2+</dt>
+                        <dd>Laravel 12</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <aside class="system-trace" aria-labelledby="trace-title">
+                <div class="trace-header">
+                    <div>
+                        <p class="mono-label">Request trace / stock transfer</p>
+                        <h2 id="trace-title">One mutation. Clear ownership.</h2>
+                    </div>
+                    <span class="trace-status"><span aria-hidden="true"></span> committed</span>
+                </div>
+                <ol class="trace-list">
+                    <li>
+                        <span class="trace-index">01</span>
+                        <div><strong>Form Request</strong><small>shape + permission validation</small></div>
+                    </li>
+                    <li>
+                        <span class="trace-index">02</span>
+                        <div><strong>Thin Controller</strong><small>orchestrates the HTTP boundary</small></div>
+                    </li>
+                    <li>
+                        <span class="trace-index">03</span>
+                        <div><strong>Stock Service</strong><small>enforces quantity invariants</small></div>
+                    </li>
+                    <li>
+                        <span class="trace-index">04</span>
+                        <div><strong>DB Transaction</strong><small>balances + paired ledger entries</small></div>
+                    </li>
+                    <li>
+                        <span class="trace-index">05</span>
+                        <div><strong>Audit Log</strong><small>actor, event, context, reference</small></div>
+                    </li>
+                </ol>
+                <p class="trace-note">Failure at any rule boundary leaves stock unchanged.</p>
+            </aside>
+        </div>
+    </section>
+
+    <section class="project-strip" aria-label="Project summary">
+        <div class="shell strip-grid">
+            <p><span>01</span> Multi-warehouse inventory</p>
+            <p><span>02</span> Ledger-backed movements</p>
+            <p><span>03</span> Role-based access</p>
+            <p><span>04</span> Feature-tested workflows</p>
+        </div>
+    </section>
+
+    <section class="section section-light" id="overview" aria-labelledby="overview-title">
+        <div class="shell">
+            <div class="section-heading" data-reveal>
+                <div>
+                    <p class="eyebrow">01 / Project intent</p>
+                    <h2 id="overview-title">More than CRUD.<br>A system of invariants.</h2>
+                </div>
+                <p>
+                    The build models the parts that make inventory software difficult: quantities that must
+                    never drift, documents that change state, actions that require authority, and operations
+                    that need an explanation after the fact.
+                </p>
+            </div>
+
+            <figure class="product-frame" data-reveal>
+                <div class="frame-bar" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                    <p>warehouse.local / dashboard</p>
+                    <b>Operations overview</b>
+                </div>
+                <a href="screenshots/warehouse-dashboard.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size dashboard screenshot in a new tab">
+                    <img src="screenshots/warehouse-dashboard.png" alt="WarehousePro dashboard showing inventory summaries, purchase order states, stock workflows, low-stock products, and recent stock movements" width="2560" height="1565">
+                </a>
+                <figcaption>
+                    <span>Application dashboard</span>
+                    <p>A permission-aware operational view across catalog, purchasing, balances, alerts, and recent movement history.</p>
+                </figcaption>
+            </figure>
+
+            <div class="principle-grid">
+                <article data-reveal>
+                    <span class="principle-number">A</span>
+                    <h3>Balances answer “how much?”</h3>
+                    <p><code>warehouse_stocks</code> keeps fast current quantities scoped by product and warehouse.</p>
+                </article>
+                <article data-reveal>
+                    <span class="principle-number">B</span>
+                    <h3>The ledger answers “why?”</h3>
+                    <p>Every successful stock mutation records its type, quantity, actor, document, and warehouse context.</p>
+                </article>
+                <article data-reveal>
+                    <span class="principle-number">C</span>
+                    <h3>Services protect both.</h3>
+                    <p>Database transactions keep document state, balances, movements, and audit history consistent.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-paper" id="workflows" aria-labelledby="workflows-title">
+        <div class="shell">
+            <div class="section-heading" data-reveal>
+                <div>
+                    <p class="eyebrow">02 / Domain workflows</p>
+                    <h2 id="workflows-title">Business rules live in the transitions.</h2>
+                </div>
+                <p>
+                    Each workflow is permission-gated, validated at the boundary, and committed atomically.
+                    Invalid state changes are rejected before inventory or audit records can drift.
+                </p>
+            </div>
+
+            <div class="workflow-grid">
+                <article class="workflow-card workflow-featured" data-reveal>
+                    <div class="card-topline">
+                        <p class="mono-label">Purchase order lifecycle</p>
+                        <span>stateful</span>
+                    </div>
+                    <h3>Receiving inventory is a controlled state change.</h3>
+                    <div class="state-flow" aria-label="Purchase order state flow">
+                        <div><span>01</span><strong>Draft</strong><small>editable</small></div>
+                        <i aria-hidden="true"></i>
+                        <div><span>02</span><strong>Approved</strong><small>locked</small></div>
+                        <i aria-hidden="true"></i>
+                        <div><span>03</span><strong>Received</strong><small>stock posted</small></div>
+                    </div>
+                    <ul class="rule-list">
+                        <li>Draft orders cannot be received.</li>
+                        <li>Approved orders cannot be edited or deleted.</li>
+                        <li>Receiving writes balances and purchase-in ledger rows once.</li>
+                        <li>Cancellation records the responsible actor and time.</li>
+                    </ul>
+                </article>
+
+                <article class="workflow-card" data-reveal>
+                    <div class="card-topline">
+                        <p class="mono-label">Stock in</p>
+                        <span class="signal signal-in">inbound</span>
+                    </div>
+                    <h3>Receive stock</h3>
+                    <p>Creates a stock-in document, increases the destination balance, and appends an inbound movement.</p>
+                    <code>document + balance + ledger + audit</code>
+                </article>
+
+                <article class="workflow-card" data-reveal>
+                    <div class="card-topline">
+                        <p class="mono-label">Stock out</p>
+                        <span class="signal signal-out">outbound</span>
+                    </div>
+                    <h3>Issue stock</h3>
+                    <p>Rejects negative or reserved-stock violations before decreasing inventory and recording the issue.</p>
+                    <code>available = quantity − reserved</code>
+                </article>
+
+                <article class="workflow-card" data-reveal>
+                    <div class="card-topline">
+                        <p class="mono-label">Stock transfer</p>
+                        <span class="signal signal-transfer">paired</span>
+                    </div>
+                    <h3>Move between warehouses</h3>
+                    <p>Updates both balances inside one transaction and creates linked transfer-out and transfer-in movements.</p>
+                    <code>source − qty &middot; destination + qty</code>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark architecture" id="architecture" aria-labelledby="architecture-title">
+        <div class="shell">
+            <div class="section-heading" data-reveal>
+                <div>
+                    <p class="eyebrow">03 / Architecture</p>
+                    <h2 id="architecture-title">Boundaries that keep change local.</h2>
+                </div>
+                <p>
+                    A conventional Laravel structure is used deliberately: the framework handles delivery
+                    concerns while focused services own cross-model workflows and consistency rules.
+                </p>
+            </div>
+
+            <div class="architecture-map" data-reveal>
+                <article>
+                    <span>HTTP boundary</span>
+                    <h3>Routes &rarr; Form Requests &rarr; Controllers</h3>
+                    <p>Middleware authorizes access. Form Requests validate intent. Controllers translate web actions into service calls.</p>
+                    <ul><li>Custom RBAC middleware</li><li>Laravel Gates + Blade checks</li><li>Thin controller actions</li></ul>
+                </article>
+                <article>
+                    <span>Domain boundary</span>
+                    <h3>Workflow services</h3>
+                    <p>Stock, purchasing, reporting, dashboard, and audit concerns are separated into focused service classes.</p>
+                    <ul><li>Explicit state rules</li><li>Transactional mutations</li><li>Reusable report queries</li></ul>
+                </article>
+                <article>
+                    <span>Persistence boundary</span>
+                    <h3>Eloquent models &amp; relational constraints</h3>
+                    <p>Normalized master data, transactional documents, stock balances, immutable movement history, and audit records.</p>
+                    <ul><li>Restrict / cascade / null delete rules</li><li>Soft-deleted master data</li><li>Decimal money + quantities</li></ul>
+                </article>
+            </div>
+
+            <div class="architecture-caption" data-reveal>
+                <p class="mono-label">Core consistency contract</p>
+                <p><strong>No successful stock change exists without a balance update and a matching movement record.</strong></p>
+                <span>All-or-nothing database transaction</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light modules" aria-labelledby="modules-title">
+        <div class="shell">
+            <div class="section-heading" data-reveal>
+                <div>
+                    <p class="eyebrow">04 / System surface</p>
+                    <h2 id="modules-title">The full inventory lifecycle, connected.</h2>
+                </div>
+                <p>
+                    Fourteen modules cover identity, master data, purchasing, stock control, operational
+                    visibility, reporting, export, and accountability.
+                </p>
+            </div>
+
+            <div class="module-ledger" data-reveal>
+                <article>
+                    <p>Access</p>
+                    <ol>
+                        <li><span>01</span> Authentication &amp; RBAC</li>
+                        <li><span>02</span> Dashboard</li>
+                    </ol>
+                </article>
+                <article>
+                    <p>Master data</p>
+                    <ol>
+                        <li><span>03</span> Categories</li>
+                        <li><span>04</span> Suppliers</li>
+                        <li><span>05</span> Products, Units + SKU</li>
+                        <li><span>06</span> Warehouses</li>
+                    </ol>
+                </article>
+                <article>
+                    <p>Operations</p>
+                    <ol>
+                        <li><span>07</span> Purchase Orders</li>
+                        <li><span>08</span> Stock Overview + Ledger</li>
+                        <li><span>09</span> Stock Adjustments</li>
+                        <li><span>10</span> Stock In</li>
+                    </ol>
+                </article>
+                <article>
+                    <p>Intelligence</p>
+                    <ol>
+                        <li><span>11</span> Stock Out</li>
+                        <li><span>12</span> Stock Transfer</li>
+                        <li><span>13</span> Reports + CSV Exports</li>
+                        <li><span>14</span> Audit Logs</li>
+                    </ol>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-paper quality" id="quality" aria-labelledby="quality-title">
+        <div class="shell">
+            <div class="quality-intro">
+                <div class="section-heading" data-reveal>
+                    <div>
+                        <p class="eyebrow">05 / Quality evidence</p>
+                        <h2 id="quality-title">Tests target failure paths, not just page loads.</h2>
+                    </div>
+                    <p>
+                        The suite uses an isolated in-memory SQLite database and feature tests the behavior
+                        users and warehouse data actually depend on.
+                    </p>
+                </div>
+                <dl class="quality-stats" data-reveal>
+                    <div><dt>249</dt><dd>passing tests</dd></div>
+                    <div><dt>1,455</dt><dd>assertions</dd></div>
+                    <div><dt>SQLite</dt><dd>isolated test DB</dd></div>
+                </dl>
+            </div>
+
+            <div class="coverage-grid">
+                <article data-reveal>
+                    <p class="mono-label">Authorization</p>
+                    <h3>Protected access</h3>
+                    <ul>
+                        <li>Guests redirect to login</li>
+                        <li>Unauthorized actions return 403</li>
+                        <li>Routes, Gates, and Blade visibility agree</li>
+                    </ul>
+                </article>
+                <article data-reveal>
+                    <p class="mono-label">Inventory integrity</p>
+                    <h3>Safe quantities</h3>
+                    <ul>
+                        <li>No negative available stock</li>
+                        <li>Reserved quantities remain protected</li>
+                        <li>Duplicate product rows are rejected</li>
+                    </ul>
+                </article>
+                <article data-reveal>
+                    <p class="mono-label">Transactional safety</p>
+                    <h3>Clean failure</h3>
+                    <ul>
+                        <li>Failed mutations create no movement</li>
+                        <li>Invalid input creates no audit record</li>
+                        <li>Successful writes stay ledger-aligned</li>
+                    </ul>
+                </article>
+                <article data-reveal>
+                    <p class="mono-label">Reporting</p>
+                    <h3>Permission-aware output</h3>
+                    <ul>
+                        <li>Filter behavior is verified</li>
+                        <li>Invalid filters are rejected</li>
+                        <li>CSV export has its own permission</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-light interface" aria-labelledby="interface-title">
+        <div class="shell">
+            <div class="section-heading" data-reveal>
+                <div>
+                    <p class="eyebrow">06 / Interface proof</p>
+                    <h2 id="interface-title">Operational clarity over decoration.</h2>
+                </div>
+                <p>
+                    The application UI is designed as an internal tool: dense enough for daily operations,
+                    structured for scanning, and consistent across access, catalog, warehouse, and report screens.
+                </p>
+            </div>
+
+            <div class="screenshot-grid">
+                <figure data-reveal>
+                    <a href="screenshots/warehouse-login.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size login screenshot in a new tab">
+                        <img src="screenshots/warehouse-login.png" alt="WarehousePro login screen with a dark inventory-focused introduction and a clear sign-in form" width="2560" height="1305" loading="lazy">
+                    </a>
+                    <figcaption><span>01</span><p><strong>Access boundary</strong> — focused entry point with clear system context.</p></figcaption>
+                </figure>
+                <figure data-reveal>
+                    <a href="screenshots/warehouse-dashboard.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size dashboard screenshot in a new tab">
+                        <img src="screenshots/warehouse-dashboard.png" alt="WarehousePro operations dashboard with navigation, summary cards, workflow states, alerts, and movement history" width="2560" height="1565" loading="lazy">
+                    </a>
+                    <figcaption><span>02</span><p><strong>Operations cockpit</strong> — key inventory signals in one permission-aware view.</p></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark closeout" aria-labelledby="closeout-title">
+        <div class="shell closeout-grid">
+            <div data-reveal>
+                <p class="eyebrow">Technical snapshot</p>
+                <h2 id="closeout-title">Built to be read,<br>run, and reviewed.</h2>
+                <p>
+                    A portfolio project demonstrating Laravel architecture through a complete domain:
+                    authorization, stateful workflows, transaction safety, relational modeling, reporting,
+                    auditability, and automated tests.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-accent" href="https://github.com/farhanrahmananik/warehouse-management-laravel" target="_blank" rel="noopener noreferrer">
+                        Open repository <span aria-hidden="true">&nearr;</span>
+                        <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                    <a class="button button-quiet" href="https://farhanrahmananik.github.io/warehouse-management-laravel/">Project website</a>
+                </div>
+            </div>
+            <div class="stack-panel" data-reveal>
+                <p class="mono-label">Stack &amp; tooling</p>
+                <ul>
+                    <li><span>Application</span><strong>PHP 8.2+ / Laravel 12</strong></li>
+                    <li><span>Persistence</span><strong>MySQL / Eloquent ORM</strong></li>
+                    <li><span>Application UI</span><strong>Blade / Bootstrap 5 / Vite</strong></li>
+                    <li><span>Authorization</span><strong>Middleware / Gates / Blade checks</strong></li>
+                    <li><span>Quality</span><strong>PHPUnit / Laravel Feature Tests</strong></li>
+                    <li><span>Portfolio page</span><strong>Semantic HTML / CSS / JavaScript</strong></li>
+                </ul>
+                <nav class="document-links" aria-label="Project documents">
+                    <a href="https://github.com/farhanrahmananik/warehouse-management-laravel#readme" target="_blank" rel="noopener noreferrer">README <span aria-hidden="true">&nearr;</span></a>
+                    <a href="https://github.com/farhanrahmananik/warehouse-management-laravel/blob/main/docs/database/database-design.md" target="_blank" rel="noopener noreferrer">Database design <span aria-hidden="true">&nearr;</span></a>
+                    <a href="https://github.com/farhanrahmananik/warehouse-management-laravel/blob/main/docs/database/erd.md" target="_blank" rel="noopener noreferrer">ERD <span aria-hidden="true">&nearr;</span></a>
+                    <a href="https://github.com/farhanrahmananik/warehouse-management-laravel/blob/main/docs/testing/testing-guide.md" target="_blank" rel="noopener noreferrer">Testing guide <span aria-hidden="true">&nearr;</span></a>
+                </nav>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="shell footer-inner">
+        <p>
+            <strong>Warehouse Management &mdash; Laravel</strong>
+            <span>
+                Designed and engineered by
+                <a class="author-link" href="https://github.com/farhanrahmananik" target="_blank" rel="noopener noreferrer">
+                    Farhan Rahman Anik<span class="sr-only"> (GitHub profile opens in a new tab)</span>
+                </a>.
+            </span>
+        </p>
+        <p>&copy; <span id="current-year">2026</span> &middot; Portfolio case study</p>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+</footer>
+</body>
+</html>
