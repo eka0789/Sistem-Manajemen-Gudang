@@ -1,141 +1,219 @@
-# Warehouse Management - Laravel
+# Sistem Manajemen Gudang (WarehousePro)
 
-Warehouse Management - Laravel is a production-style Warehouse and Inventory Management System built with Laravel 12. It demonstrates a full web application architecture for catalog management, warehouses, stock operations, purchase order workflows, reporting, exports, audit logs, and dashboard visibility.
+![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-262%20passing-2ea44f)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-## Live Portfolio Page
+**WarehousePro** (Inventory Suite) adalah aplikasi manajemen gudang dan inventori bergaya produksi yang dibangun dengan Laravel 12. Aplikasi ini menangani katalog produk, gudang dan lokasi rak, seluruh operasi stok, purchase order, laporan beserta ekspor, notifikasi low stock, audit log, hingga pengaturan sistem — semuanya dilindungi role dan permission.
 
-A static, GitHub Pages landing page for this project is available at:
+> Repositori: [github.com/eka0789/Sistem-Manajemen-Gudang](https://github.com/eka0789/Sistem-Manajemen-Gudang)
 
-**[https://farhanrahmananik.github.io/warehouse-management-laravel/](https://farhanrahmananik.github.io/warehouse-management-laravel/)**
+## Fitur Utama
 
-This is a static HTML/CSS/JS portfolio page (served from `docs/`) and does not run the Laravel application itself — it links back to this repository for the source and setup instructions.
-
-## Core Features
-
-| Domain | Features |
+| Domain | Fitur |
 | --- | --- |
-| Authentication & Authorization | Session-based login/logout, custom roles and permissions, permission middleware, Gates, and protected Blade visibility. |
-| Catalog Management | Products, categories, suppliers, units, validation, soft deletes, and permission-protected CRUD screens. |
-| Warehouse Management | Warehouse master data with create, read, update, delete, validation, authorization, and soft deletes. |
-| Stock Management | Stock overview, stock adjustments, stock in, stock out, stock transfer, warehouse stock balances, and stock movement ledger. |
-| Purchase Orders | Draft, approve, cancel, receive, purchase order items, status transitions, and receiving into stock. |
-| Reports | Inventory, stock movement, low stock, and purchase order report pages. |
-| CSV Export Reports | Permission-protected CSV exports for implemented reports. |
-| Audit Logs | Read-only audit log UI plus audit events for authentication, catalog, warehouse, stock, and purchase order actions. |
-| Dashboard | Read-only dashboard summaries for catalog, warehouse, stock, purchase orders, low stock, and recent movements. |
+| Autentikasi & Otorisasi | Login/logout berbasis session, RBAC (role + permission kustom), middleware `permission:`, Laravel Gates, dan proteksi elemen Blade sesuai permission. |
+| Katalog | CRUD produk, kategori, dan supplier; satuan (unit); slug & SKU unik; validasi Form Request; soft delete; penugasan lokasi rak ke produk. |
+| Gudang | Master gudang dan lokasi/rak penyimpanan dengan CRUD, validasi, otorisasi, dan soft delete. |
+| Operasi Stok | Stock overview per gudang/produk, stock in, stock out, stock transfer antar gudang, stock adjustment beserta riwayat dan pembalikan (reverse), serta ledger pergerakan stok. |
+| Konversi Satuan | Satuan pembelian (mis. karton) dengan `units_per_purchase_unit`; input stock in otomatis dikonversi ke satuan dasar produk. |
+| Purchase Order | Draft, approve, cancel, receive (parsial/penuh) ke stok, item PO, dan validasi transisi status. |
+| Pencarian & Scan | Pencarian global di topbar (shortcut `/` atau `Ctrl+K`) dan input scan barcode/SKU pada form stock in dan stock out. |
+| Dokumen Cetak | Slip dokumen stock in dan stock out siap cetak dengan header perusahaan. |
+| Laporan | Laporan inventory, stock movement, low stock, usage, dan purchase order dengan filter tanggal/entitas; ekspor **CSV, XLSX, dan PDF**. |
+| Notifikasi | Bell notifikasi in-app, halaman notifikasi, mark-as-read, dan perintah terjadwal `stock:notify-low-stock` (email opsional). |
+| Import Data | Import produk, supplier, dan kategori dari file beserta unduh template. |
+| Audit & Trash | Audit log read-only untuk aksi penting (dengan penyamaran nilai sensitif) dan trash dengan restore/hapus permanen. |
+| Sistem | Manajemen user, role & permission, profil pengguna, pengaturan perusahaan, backup otomatis, dan dashboard ringkas. |
 
-## Screenshots
+## Tangkapan Layar
 
-### Login Page
+### Halaman Login
 
 <p align="center">
-  <img src="docs/screenshots/warehouse-login.png" alt="Warehouse Management Laravel login page" width="900">
+  <img src="docs/screenshots/warehouse-login.png" alt="Halaman login WarehousePro" width="900">
 </p>
 
 ### Dashboard
 
 <p align="center">
-  <img src="docs/screenshots/warehouse-dashboard.png" alt="Warehouse Management Laravel dashboard" width="900">
+  <img src="docs/screenshots/warehouse-dashboard.png" alt="Dashboard WarehousePro" width="900">
 </p>
 
-## Tech Stack
+## Teknologi
 
-| Layer | Technology |
+| Lapisan | Teknologi |
 | --- | --- |
 | Backend | PHP 8.2+, Laravel 12 |
-| Database | MySQL for local development |
-| Testing Database | SQLite in-memory via `phpunit.xml` |
-| Frontend Assets | Bootstrap 5, Vite |
-| Testing | PHPUnit, Laravel feature tests |
-| Version Control | Git and GitHub |
+| Database | MySQL/MariaDB untuk pengembangan, SQLite in-memory untuk test |
+| Frontend | Bootstrap 5 + Tailwind CSS 4, Vite 6, Chart.js |
+| Ekspor | `maatwebsite/excel` (XLSX), `barryvdh/laravel-dompdf` (PDF), CSV native |
+| Operasional | `spatie/laravel-backup`, Laravel Scheduler & Queue |
+| Testing | PHPUnit 11 + Laravel feature tests |
 
-## Architecture Highlights
+## Persyaratan
 
-- Thin controllers that delegate validation to Form Requests and business behavior to services.
-- Service layer for stock mutations, purchase order workflows, report queries, dashboard data, and audit logging.
-- Eloquent models with explicit relationships for users, roles, permissions, catalog data, warehouses, stock documents, purchase orders, and audit logs.
-- Permission-based route protection using custom RBAC middleware and Laravel Gates.
-- Feature tests for authentication, authorization, CRUD workflows, stock rules, purchase orders, reports, exports, dashboard data, and audit logging.
-- Audit logging for important user and business actions, with sensitive-value sanitization.
+- PHP 8.2 atau lebih baru (ekstensi `mbstring`, `openssl`, `pdo_mysql`, `zip`, `gd`)
+- Composer 2
+- Node.js 18+ dan npm
+- MySQL/MariaDB (mis. XAMPP) atau database lain yang didukung Laravel
+- `mysqldump` tersedia di `PATH` bila ingin memakai fitur backup (di XAMPP: `C:\xampp\mysql\bin`)
 
-## Documentation
-
-- [Database Design](docs/database/database-design.md)
-- [Entity Relationship Diagram](docs/database/erd.md)
-- [Testing Guide](docs/testing/testing-guide.md)
-
-## Installation
-
-Clone the repository, install dependencies, configure the environment, and run the migrations:
+## Instalasi
 
 ```bash
+git clone https://github.com/eka0789/Sistem-Manajemen-Gudang.git
+cd Sistem-Manajemen-Gudang
+
 composer install
 npm install
+
 cp .env.example .env
 php artisan key:generate
+```
+
+Sesuaikan koneksi database dan kredensial super admin di `.env`:
+
+```env
+APP_NAME=WarehousePro
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=wms
+DB_USERNAME=root
+DB_PASSWORD=
+
+SEED_SUPER_ADMIN_NAME=superadmin
+SEED_SUPER_ADMIN_EMAIL=superadmin@example.com
+SEED_SUPER_ADMIN_PASSWORD=ubah-password-ini
+```
+
+Jalankan migrasi, seeder, build aset, lalu server:
+
+```bash
 php artisan migrate --seed
 npm run build
 php artisan serve
 ```
 
-Before running `php artisan migrate --seed`, configure `.env` for your local MySQL database connection.
+Aplikasi tersedia di `http://127.0.0.1:8000`.
 
-The Super Admin seed user is environment-driven. Set these values in `.env` before seeding:
+### Catatan XAMPP
 
-```env
-SEED_SUPER_ADMIN_NAME=
-SEED_SUPER_ADMIN_EMAIL=
-SEED_SUPER_ADMIN_PASSWORD=
+- Letakkan proyek di `htdocs` dan akses lewat `http://localhost/Sistem-Manajemen-Gudang/public`, atau arahkan virtual host ke folder `public`.
+- Pastikan modul `rewrite` Apache aktif dan MySQL berjalan.
+- Buat file `wms` di phpMyAdmin sebelum menjalankan `php artisan migrate --seed`.
+
+## Akun Super Admin
+
+Seeder RBAC membuat 4 role (**Super Admin**, **Manager**, **Warehouse Staff**, **Viewer**), permission beserta pemetaannya, satuan produk, lokasi rak awal, dan satu akun Super Admin.
+
+Kredensial akun awal sepenuhnya berasal dari `.env` (`SEED_SUPER_ADMIN_*`). Jika email atau password kosong, seeder berhenti dengan pesan error dan **tidak** membuat akun default yang tidak aman. Jangan pernah menaruh kredensial asli di dalam repositori.
+
+## Role & Permission
+
+- Nama permission mengikuti pola `modul.aksi`, contoh: `products.view`, `products.create`, `products.import`, `stock-in.create`, `purchase-orders.approve`, `reports.export`, `settings.manage`, `audit-logs.view`.
+- Route dilindungi middleware `permission:<nama>`; elemen UI dilindungi `@can('permission', '<nama>')`.
+- Role bawaan: **Super Admin** (semua akses), **Manager** (operasional + laporan + backup/settings), **Warehouse Staff** (transaksi stok), **Viewer** (baca saja).
+- Ringkasan pemetaan halaman ke permission ada di [docs/operations.md](docs/operations.md).
+
+## Scheduler & Queue
+
+Beberapa fitur bergantung pada Laravel Scheduler dan queue worker:
+
+| Jam | Perintah | Fungsi |
+| --- | --- | --- |
+| 02:00 | `backup:run` | Backup database + file ke `storage/app/backups` |
+| 02:30 | `backup:clean` | Menghapus backup yang melewati masa retensi |
+| 08:00 | `stock:notify-low-stock` | Notifikasi item di bawah reorder level |
+
+```bash
+# Linux (cron)
+* * * * * cd /path/to/wms && php artisan schedule:run >> /dev/null 2>&1
+
+# Windows (Task Scheduler, tiap 1 menit)
+C:\xampp\php\php.exe C:\xampp\htdocs\WMS\artisan schedule:run
+
+# Queue worker
+php artisan queue:work --tries=1
 ```
 
-Credentials are intentionally not hardcoded in the repository.
+Tanpa queue worker, email notifikasi tidak terkirim; tanpa scheduler, tidak ada notifikasi low stock harian dan backup otomatis.
+
+## Backup & Restore
+
+```bash
+php artisan backup:run      # backup manual
+php artisan backup:list     # daftar backup
+php artisan backup:clean    # bersihkan backup kadaluarsa
+```
+
+Konfigurasi ada di `config/backup.php`. Untuk restore, ekstrak file `.zip` di `storage/app/backups`, lalu impor `db-dumps/*.sql`:
+
+```bash
+mysql -u root wms < db-dumps/<file>.sql
+```
 
 ## Testing
 
-Run the automated test suite:
-
 ```bash
-php artisan test
+php artisan test        # seluruh test suite
+npm run build           # cek build aset frontend
+./vendor/bin/pint       # format kode (opsional)
 ```
 
-Run the frontend build check:
+Baseline saat ini: **262 tests passing (1498 assertions)**. Test berjalan di SQLite in-memory sesuai `phpunit.xml`, sehingga tidak menyentuh database MySQL pengembangan.
 
-```bash
-npm run build
-```
-
-Current baseline: **249 tests passing with 1455 assertions**.
-
-The test suite uses SQLite in-memory for automated tests, as configured in `phpunit.xml`, so test runs do not touch the local MySQL development database.
-
-## Default Login / Seeded Access
-
-The project includes RBAC seeders for roles, permissions, role-permission mappings, product units, and the initial Super Admin user. The Super Admin account is created by `SuperAdminSeeder` using:
-
-- `SEED_SUPER_ADMIN_NAME`
-- `SEED_SUPER_ADMIN_EMAIL`
-- `SEED_SUPER_ADMIN_PASSWORD`
-
-If the email or password value is missing, the seeder fails with a clear error instead of creating an unsafe default account.
-
-## Git Workflow
-
-Development is organized around focused feature branches and pull requests.
+## Struktur Proyek
 
 ```text
-feature/<scope-name>
+app/
+├── Http/Controllers/     # Controller per modul (Catalog, Stock, PurchaseOrder, Report, System, Warehouse)
+├── Http/Requests/        # Validasi Form Request
+├── Models/               # Model Eloquent + relasi
+├── Services/             # Logika stok, workflow PO, laporan, audit, backup
+└── Console/Commands/     # Perintah terjadwal (low stock)
+database/
+├── migrations/           # Skema database
+└── seeders/              # Role, permission, unit, lokasi, super admin
+docs/                     # Desain database, ERD, panduan testing & operasional
+resources/
+├── css/app.css           # Design token & komponen UI
+├── js/app.js             # Sidebar, pencarian global, scan barcode, chart
+└── views/                # Blade per modul
+tests/                    # Feature & unit test
 ```
 
-Common commit prefixes used in this project:
+## Dokumentasi
+
+- [Desain Database](docs/database/database-design.md)
+- [Entity Relationship Diagram](docs/database/erd.md)
+- [Panduan Testing](docs/testing/testing-guide.md)
+- [Panduan Operasional](docs/operations.md)
+
+## Alur Git
+
+Pengembangan diorganisasi dengan branch fokus dan pull request:
 
 ```text
-docs: ...
+feature/<nama-fitur>
+fix/<nama-perbaikan>
+```
+
+Prefix commit yang dipakai:
+
+```text
 feat: ...
-test: ...
 fix: ...
+docs: ...
+test: ...
+refactor: ...
 ```
 
-Before opening a pull request, run:
+Sebelum membuat pull request:
 
 ```bash
 git status --short
@@ -144,10 +222,6 @@ npm run build
 git diff --stat
 ```
 
-## Project Status
+## Lisensi
 
-Core warehouse and inventory workflows are implemented, including catalog management, warehouse CRUD, stock overview, stock adjustments, stock in/out/transfer workflows, purchase orders, reports, CSV exports, dashboard summaries, audit logs, and testing documentation.
-
-## Learning / Portfolio Value
-
-This project demonstrates practical Laravel application architecture: RBAC, permission middleware, service-oriented workflow logic, stock ledger rules, purchase order state transitions, reporting, auditability, and automated feature testing for both happy paths and business-rule failures.
+Dirilis di bawah [MIT License](https://opensource.org/licenses/MIT).
